@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2>Add New Doctor</h2>
+
+    {% include 'admin/doctors/_form.html.twig' with {form: form, button_label: 'Create Doctor'} %}
+</div>
+{% endblock %}

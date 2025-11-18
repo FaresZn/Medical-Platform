@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="mb-4">Appointment Requests</h2>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>#ID</th>
+                <th>Patient</th>
+                <th>Email</th>
+                <th>Symptoms</th>
+                <th>Preferred Date</th>
+                <th>Status</th>
+                <th>Assigned Doctor</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for appo in appointments %}
+            <tr>
+                <td>{{ appo.id }}</td>
+                <td>{{ appo.firstname }} {{ appo.lastname }}</td>
+                <td>{{ appo.email }}</td>
+                <td>{{ appo.symptoms|slice(0,40) ~ '...' }}</td>
+                <td>{{ appo.appointmentTime|date('Y-m-d H:i') }}</td>
+
+                <td>
+                    {% if appo.status == 'PENDING' %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% elseif appo.status == 'APPROVED' %}
+                        <span class="badge bg-primary">Approved</span>
+                    {% elseif appo.status == 'CONFIRMED' %}
+                        <span class="badge bg-success">Confirmed</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Unknown</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if appo.doctor %}
+                        {{ appo.doctor.firstname }} {{ appo.doctor.lastname }}
+                    {% else %}
+                        <em>Not assigned</em>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {# ASSIGN DOCTOR BUTTON #}
+                    {% if appo.status == 'PENDING' %}
+                        <form action="{{ path('admin_appointments_assign', {id: appo.id}) }}" 
+                              method="post" class="d-flex mb-2">
+
+                            <select name="doctor_id" class="form-select me-2" required>
+                                <option value="">Select doctor</option>
+
+                            {% for doctor in doctors %}
+                                <option value="{{ doctor.id }}">
+                                    {{ doctor.firstname }} {{ doctor.lastname }} ({{ doctor.speciality }})
+                                </option>
+                            {% endfor %}
+
+                            </select>
+
+                            <button class="btn btn-primary btn-sm">Assign</button>
+                        </form>
+                    {% endif %}
+
+                    {# CONFIRM BUTTON #}
+                    {% if appo.status == 'APPROVED' %}
+                        <form action="{{ path('admin_appointments_confirm', {id: appo.id}) }}" method="post">
+                            <button class="btn btn-success btn-sm">Confirm & Notify</button>
+                        </form>
+                    {% endif %}
+
+                    {% if appo.status == 'CONFIRMED' %}
+                        <span class="text-success">✔ Email Sent</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+        {% else %}
+            <tr>
+                <td colspan="8" class="text-center py-4">No appointment requests found.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

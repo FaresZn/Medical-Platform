@@ -1,0 +1,38 @@
+security:
+    password_hashers:
+        App\Entity\User: 'auto'
+        App\Entity\Doctor: 'auto'
+
+    providers:
+        user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+        doctor_provider:
+            entity:
+                class: App\Entity\Doctor
+                property: email
+
+        chain_provider:
+            chain:
+                providers: [user_provider, doctor_provider]
+
+    firewalls:
+        main:
+            lazy: true
+            provider: chain_provider
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                username_parameter: _username
+                password_parameter: _password
+                enable_csrf: true
+            logout:
+                path: app_logout
+
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/doctor, roles: ROLE_DOCTOR }
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/, roles: PUBLIC_ACCESS }

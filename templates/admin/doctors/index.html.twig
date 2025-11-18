@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="mb-4">Doctors Management</h2>
+
+    <a href="{{ path('admin_doctors_new') }}" class="btn btn-success mb-3">+ Add Doctor</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>#ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Speciality</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for doctor in doctors %}
+            <tr>
+                <td>{{ doctor.id }}</td>
+                <td>{{ doctor.firstname }} {{ doctor.lastname }}</td>
+                <td>{{ doctor.email }}</td>
+                <td>{{ doctor.phone }}</td>
+                <td>{{ doctor.speciality }}</td>
+                <td>
+                    <a href="{{ path('admin_doctors_edit', {id: doctor.id}) }}" class="btn btn-primary btn-sm">Edit</a>
+                    <a href="{{ path('admin_doctors_delete', {id: doctor.id}) }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure you want to delete this doctor?');">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6" class="text-center">No doctors found.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

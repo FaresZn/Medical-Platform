@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold" style="color:#0a3d62;">Tableau de bord Administrateur</h1>
+        <p class="text-muted mt-2">
+            Bonjour <strong>{{ app.user.firstname }} {{ app.user.lastname }}</strong>,  
+            gérez les services de votre cabinet médical en toute simplicité.
+        </p>
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="row g-4">
+
+        <!-- Appointments -->
+        <div class="col-md-6">
+            <a href="{{ path('admin_appointments') }}" class="text-decoration-none">
+                <div class="card shadow-lg border-0 rounded-4 h-100 hover-card">
+                    <div class="card-body p-4 d-flex align-items-center">
+                        <div class="icon-box me-3">
+                            <i class="fas fa-calendar-check fa-2x text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold">Gérer les rendez-vous</h4>
+                            <p class="text-muted mb-0">
+                                Approuver, attribuer ou confirmer les demandes de rendez-vous.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Doctors -->
+        <div class="col-md-6">
+            <a href="{{ path('admin_doctors') }}" class="text-decoration-none">
+                <div class="card shadow-lg border-0 rounded-4 h-100 hover-card">
+                    <div class="card-body p-4 d-flex align-items-center">
+                        <div class="icon-box me-3">
+                            <i class="fas fa-user-md fa-2x text-success"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold">Gérer les médecins</h4>
+                            <p class="text-muted mb-0">
+                                Ajouter, mettre à jour ou supprimer des médecins.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- EXTRA STYLES -->
+<style>
+    .hover-card {
+        transition: transform .2s, box-shadow .2s;
+    }
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .icon-box {
+        background: #f1f2f6;
+        padding: 15px;
+        border-radius: 15px;
+    }
+</style>
+
+{% endblock %}
